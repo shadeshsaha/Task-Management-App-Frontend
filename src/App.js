@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { Link, Route, Routes } from "react-router-dom";
+import AddTask from "./components/AddTask";
+import Dashboard from "./components/Dashboard";
+import EditTask from "./components/EditTask";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <div className="header" style={{ marginBottom: 18 }}>
+        <h1>Task Manager</h1>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Link to="/" className="button">
+            Dashboard
+          </Link>
+          <Link to="/add" className="button primary">
+            Add Task
+          </Link>
+        </div>
+      </div>
+
+      <Routes>
+        {/* 3 Pages routes */}
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/add" element={<AddTask />} />
+        <Route path="/task/:id" element={<EditTask />} />
+      </Routes>
     </div>
   );
 }
-
-export default App;

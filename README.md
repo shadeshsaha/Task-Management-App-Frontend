@@ -1,70 +1,111 @@
-# Getting Started with Create React App
+# Task Management App - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## **Overview**
 
-## Available Scripts
+This is the **frontend** of the Task Management App, built using **React** and **Redux Toolkit**.
 
-In the project directory, you can run:
+### **Features**
 
-### `npm start`
+- **Dashboard (/):** View a list of all tasks in table/card format.
+- **Add Task (/add):** Form to create a new task with title, description, and status.
+- **Edit Task (/task/:id):** Edit an existing task or delete it.
+- **State Management:** Redux Toolkit (`tasksSlice`) manages tasks, loading states, and errors.
+- **API Integration:** Fully connected to backend REST API (`http://localhost:5000/api/tasks`).
+- **Loading & Error Handling:**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+  - Shows **alerts** for errors.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Responsive UI:** Clean design suitable for desktop and mobile.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## **Setup Instructions**
 
-### `npm run build`
+### **1. Install Dependencies**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Navigate to the frontend folder and install dependencies:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+cd frontend
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Dependencies include:**
 
-### `npm run eject`
+- `react`, `react-dom`
+- `react-router-dom` for routing
+- `@reduxjs/toolkit`, `react-redux` for state management
+- `axios` for API calls
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### **2. Start the Development Server**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Runs on **[http://localhost:3000](http://localhost:3000)**
+- Make sure the **backend server is running** on `http://localhost:5000` for API requests to work.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## **Usage**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### **Pages**
 
-### Code Splitting
+1. **Dashboard (`/`)**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+   - Shows all tasks in table format.
+   - Tasks include: `title`, `description`, `status`, `createdAt`.
+   - **Edit/Delete buttons** for each task.
 
-### Analyzing the Bundle Size
+2. **Add Task (`/add`)**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+   - Form with fields:
 
-### Making a Progressive Web App
+     - Title (required)
+     - Description (required)
+     - Status (`pending` or `completed`)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+   - On submit → calls `POST /api/tasks` and redirects to dashboard.
 
-### Advanced Configuration
+3. **Edit Task (`/task/:id`)**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+   - Fetches a single task using `GET /api/tasks/:id`.
+   - Editable fields pre-filled with current data.
+   - Update → calls `PUT /api/tasks/:id`.
+   - Delete → calls `DELETE /api/tasks/:id` and redirects to dashboard.
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### **Redux State & API Integration**
 
-### `npm run build` fails to minify
+- **tasksSlice.js**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+  - Stores `tasks` array, `error` messages, and `selectedTask`.
+  - Uses **`createAsyncThunk`** for API calls:
+
+    - `fetchTasks`, `addTask`, `fetchTaskById`, `updateTask`, `deleteTask`.
+
+---
+
+## **Testing Notes**
+
+- Ensure the **backend is running** at `http://localhost:5000`.
+
+- Test API integration via:
+
+  - Adding a task in `/add`
+  - Editing/deleting from the dashboard
+  - Observing console logs for API responses and Redux state
+
+---
+
+## **Scripts**
+
+| Command         | Description                                                      |
+| --------------- | ---------------------------------------------------------------- |
+| `npm start`     | Runs the frontend in development mode at `http://localhost:3000` |
+| `npm run build` | Builds the app for production                                    |
+| `npm test`      | Runs test suite (if configured)                                  |
